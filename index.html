@@ -1,0 +1,225 @@
+<!DOCTYPE html>
+<html lang="pt-BR" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Renan - Soluções em Maquinário Industrial</title>
+    
+    <!-- Tailwind CSS via CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    
+    <!-- Google Fonts: Inter (uma fonte limpa e moderna, similar ao Roboto do Material Design) -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+    <!--Favicon-->
+    <link rel="icon" href="motocicleta.png">
+
+    <style>
+        /* Aplicando a fonte base e cores inspiradas no Material UI */
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: #f5f5f5; /* Cor de fundo padrão do Material */
+        }
+
+        /* Cores customizadas para simular um tema Material */
+        .bg-primary { background-color: #1976D2; } /* Azul primário */
+        .hover\:bg-primary-dark:hover { background-color: #1565C0; }
+        .text-primary { color: #1976D2; }
+        .border-primary { border-color: #1976D2; }
+
+        /* Efeito de elevação sutil para cards */
+        .material-card {
+            transition: box-shadow 0.3s cubic-bezier(0.25, 0.8, 0.25, 1), transform 0.3s ease;
+        }
+        .material-card:hover {
+            transform: translateY(-4px);
+            box-shadow: 0 14px 28px rgba(0,0,0,0.15), 0 10px 10px rgba(0,0,0,0.12);
+        }
+
+        /* Efeito de "ripple" simplificado para botões */
+        .btn {
+            position: relative;
+            overflow: hidden;
+            transition: background-color 0.3s ease, box-shadow 0.3s ease;
+        }
+        .btn:hover {
+             box-shadow: 0 4px 12px rgba(0,0,0,0.2);
+        }
+    </style>
+</head>
+<body class="text-gray-800">
+    <h1>Hello world</h1>
+    <!-- =========== Header / App Bar =========== -->
+    <!-- Segue o padrão Material com uma barra superior elevada (sombra) e fixa -->
+    <header class="bg-white shadow-md fixed top-0 left-0 right-0 z-50">
+        <div class="container mx-auto px-6 py-4 flex justify-between items-center">
+            <!-- Logo -->
+            <a href="#" class="text-2xl font-bold text-gray-800">
+                Re<span class="text-primary">Nan</span>
+            </a>
+
+            <!-- Navegação para Desktop -->
+            <nav class="hidden md:flex items-center space-x-6">
+                <a href="#inicio" class="text-gray-600 hover:text-primary transition">Início</a>
+                <a href="#produtos" class="text-gray-600 hover:text-primary transition">Produtos</a>
+                <a href="#sobre" class="text-gray-600 hover:text-primary transition">Sobre Nós</a>
+                <a href="#contato" class="py-2 px-4 bg-primary text-white rounded-full hover:bg-primary-dark transition btn">Contato</a>
+            </nav>
+
+            <!-- Botão do Menu Mobile -->
+            <button id="mobile-menu-button" class="md:hidden">
+                <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16m-7 6h7"></path></svg>
+            </button>
+        </div>
+
+        <!-- Menu Mobile (oculto por padrão) -->
+        <div id="mobile-menu" class="hidden md:hidden bg-white border-t border-gray-200">
+            <a href="#inicio" class="block py-3 px-6 text-gray-600 hover:bg-gray-100">Início</a>
+            <a href="#produtos" class="block py-3 px-6 text-gray-600 hover:bg-gray-100">Produtos</a>
+            <a href="#sobre" class="block py-3 px-6 text-gray-600 hover:bg-gray-100">Sobre Nós</a>
+            <a href="#contato" class="block py-3 px-6 text-gray-600 hover:bg-gray-100">Contato</a>
+        </div>
+    </header>
+
+    <!-- =========== Main Content =========== -->
+    <main class="pt-20"> <!-- Padding para não ficar embaixo do header fixo -->
+
+        <!-- Seção Hero -->
+        <section id="inicio" class="relative h-[60vh] min-h-[400px] flex items-center justify-center text-white">
+            <div class="absolute inset-0 bg-black opacity-60"></div>
+            <img src="https://images.pexels.com/photos/10048997/pexels-photo-10048997.jpeg" alt="[Imagem de fundo de um ambiente industrial]" class="absolute inset-0 w-full h-full object-cover">
+            
+            <div class="relative z-10 text-center px-4">
+                <h1 class="text-4xl md:text-6xl font-bold leading-tight mb-4"></h1>
+                <!--<p class="text-lg md:text-xl mb-8 max-w-3xl mx-auto">As melhores soluções em maquinários para otimizar sua produção com eficiência e segurança.</p> -->
+                <a href="#produtos" class="btn bg-primary text-white font-bold py-3 px-8 rounded-full text-lg hover:bg-primary-dark transition-transform transform hover:scale-105">
+                    Gostas do delirio, babe?
+                </a>
+            </div>
+        </section>
+
+        <!-- Seção de Produtos em Destaque -->
+        <section id="produtos" class="py-16 bg-white">
+            <div class="container mx-auto px-6">
+                <div class="text-center mb-12">
+                    <h2 class="text-3xl md:text-4xl font-bold">Arsenal</h2>
+                    <p class="text-gray-600 mt-2">Equipamentos robustos e de alta performance.</p>
+                    <div class="w-24 h-1 bg-primary mx-auto mt-4 rounded"></div>
+                </div>
+
+                <!-- Grid de Cards de Produtos -->
+                <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-8">
+                    
+                    <!-- Card 1 -->
+                    <div class="bg-white rounded-lg overflow-hidden shadow-lg material-card">
+                        <img src="https://images.unsplash.com/photo-1743701168206-bd617221b559?q=80&w=1114&auto=format&fit=crop&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D" alt="[Imagem de um Torno CNC]" class="w-full h-56 object-cover">
+                        <div class="p-6">
+                            <span class="text-xs font-semibold text-primary">USINAGEM</span>
+                            <h3 class="text-xl font-bold mt-2 mb-2">Torno CNC T-500</h3>
+                            <p class="text-gray-600 text-sm mb-4">Precisão e automação para peças complexas. Alta produtividade com o mínimo de intervenção.</p>
+                            <a href="#" class="font-semibold text-primary hover:underline">Ver Detalhes →</a>
+                        </div>
+                    </div>
+
+                    <!-- Card 2 -->
+                    <div class="bg-white rounded-lg overflow-hidden shadow-lg material-card">
+                        <img src="https://images.pexels.com/photos/707830/pexels-photo-707830.jpeg" alt="[Imagem de uma Prensa Hidráulica]" class="w-full h-56 object-cover">
+                        <div class="p-6">
+                            <span class="text-xs font-semibold text-primary">CONFORMAÇÃO</span>
+                            <h3 class="text-xl font-bold mt-2 mb-2">Prensa Hidráulica PH-100T</h3>
+                            <p class="text-gray-600 text-sm mb-4">Capacidade de 100 toneladas para moldagem e prensagem de materiais com segurança.</p>
+                            <a href="#" class="font-semibold text-primary hover:underline">Ver Detalhes →</a>
+                        </div>
+                    </div>
+
+                    <!-- Card 3 -->
+                    <div class="bg-white rounded-lg overflow-hidden shadow-lg material-card">
+                        <img src="https://images.pexels.com/photos/1192332/pexels-photo-1192332.jpeg" alt="[Imagem de um Robô de Solda]" class="w-full h-56 object-cover">
+                        <div class="p-6">
+                            <span class="text-xs font-semibold text-primary">AUTOMAÇÃO</span>
+                            <h3 class="text-xl font-bold mt-2 mb-2">Braço Robótico de Solda</h3>
+                            <p class="text-gray-600 text-sm mb-4">Aumente a qualidade e a velocidade da sua linha de soldagem com automação inteligente.</p>
+                            <a href="#" class="font-semibold text-primary hover:underline">Ver Detalhes →</a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Seção Sobre Nós -->
+        <section id="sobre" class="py-16 bg-gray-50">
+            <div class="container mx-auto px-6 flex flex-col md:flex-row items-center gap-12">
+                <div class="md:w-1/2">
+                    <img src="https://images.pexels.com/photos/4577442/pexels-photo-4577442.jpeg" alt="[Imagem da equipe da InduMach em uma fábrica]" class="rounded-lg shadow-xl w-full">
+                </div>
+                <div class="md:w-1/2">
+                    <h2 class="text-3xl md:text-4xl font-bold mb-4">Mais de 20 Anos de Experiência</h2>
+                    <p class="text-gray-600 mb-4">
+                        A InduMach nasceu da paixão por engenharia e da missão de impulsionar a indústria nacional. Com uma equipe de especialistas dedicados, oferecemos não apenas produtos, mas soluções completas que integram tecnologia, consultoria e um suporte técnico incomparável.
+                    </p>
+                    <p class="text-gray-600 mb-6">
+                        Nosso compromisso é com o seu sucesso. Entendemos os desafios do chão de fábrica e trabalhamos lado a lado com nossos clientes para garantir o máximo de retorno sobre cada investimento.
+                    </p>
+                    <a href="#contato" class="btn bg-primary text-white font-bold py-3 px-6 rounded-full hover:bg-primary-dark transition">Fale com um Especialista</a>
+                </div>
+            </div>
+        </section>
+
+    </main>
+
+    <!-- =========== Footer =========== -->
+    <footer id="contato" class="bg-gray-800 text-white">
+        <div class="container mx-auto px-6 py-12">
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-8 text-center md:text-left">
+                <!-- Sobre a Empresa -->
+                <div>
+                    <h3 class="text-xl font-bold mb-4">InduMach</h3>
+                    <p class="text-gray-400">Sua parceira em tecnologia e performance industrial.</p>
+                </div>
+
+                <!-- Links Rápidos -->
+                <div>
+                    <h3 class="text-lg font-semibold mb-4">Navegação</h3>
+                    <ul>
+                        <li class="mb-2"><a href="#inicio" class="text-gray-400 hover:text-white">Início</a></li>
+                        <li class="mb-2"><a href="#produtos" class="text-gray-400 hover:text-white">Produtos</a></li>
+                        <li class="mb-2"><a href="#sobre" class="text-gray-400 hover:text-white">Sobre Nós</a></li>
+                    </ul>
+                </div>
+
+                <!-- Contato -->
+                <div>
+                    <h3 class="text-lg font-semibold mb-4">Contato</h3>
+                    <p class="text-gray-400">Av. Industrial, 123 - São Paulo, SP</p>
+                    <p class="text-gray-400">contato@indumach.com.br</p>
+                    <p class="text-gray-400">(11) 99999-8888</p>
+                </div>
+            </div>
+            <div class="border-t border-gray-700 mt-8 pt-6 text-center text-gray-500 text-sm">
+                <p>&copy; 2025 Renan. Todos os direitos reservados.</p>
+            </div>
+        </div>
+    </footer>
+
+
+    <script>
+        // Lógica para o menu mobile
+        const mobileMenuButton = document.getElementById('mobile-menu-button');
+        const mobileMenu = document.getElementById('mobile-menu');
+
+        mobileMenuButton.addEventListener('click', () => {
+            mobileMenu.classList.toggle('hidden');
+        });
+
+        // Opcional: Fechar o menu ao clicar em um link
+        document.querySelectorAll('#mobile-menu a').forEach(link => {
+            link.addEventListener('click', () => {
+                mobileMenu.classList.add('hidden');
+            });
+        });
+    </script>
+
+</body>
+</html>
